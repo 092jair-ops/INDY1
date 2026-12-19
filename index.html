@@ -485,6 +485,38 @@ footer{
     <div id="reportOutput" class="result">Your report preview will appear here.</div>
   </div>
 </section>
+<!-- ANALYTICS DASHBOARD -->
+<section id="analytics">
+  <div class="eyebrow">PERFORMANCE MONITORING</div>
+  <h1>Analytics Dashboard</h1>
+  <p>Monitor engineering performance indicators.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>OEE Performance</h3>
+      <div class="number" id="analyticsOEE">—</div>
+      <small>Equipment effectiveness</small>
+    </div>
+
+    <div class="card">
+      <h3>Production Efficiency</h3>
+      <div class="number" id="analyticsEfficiency">—</div>
+      <small>Production performance</small>
+    </div>
+
+    <div class="card">
+      <h3>Quality Defect Rate</h3>
+      <div class="number" id="analyticsDefects">—</div>
+      <small>Defective units percentage</small>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Engineering Performance Chart</h2>
+    <canvas id="performanceChart" width="600" height="280"
+      style="width:100%;max-height:280px"></canvas>
+  </div>
+</section>
 <!-- ABOUT -->
 <section id="about">
   <div class="hero">
@@ -783,6 +815,57 @@ function printReport(){
   printWindow.document.body.appendChild(content);
   printWindow.print();
 }
+function updateAnalytics(){
+  const oee = localStorage.getItem("indyOEE") || 0;
+  const efficiency = localStorage.getItem("indyEfficiency") || 0;
+  const defects = localStorage.getItem("indyDefects") || 0;
+
+  document.getElementById("analyticsOEE").textContent =
+    Number(oee).toFixed(2)+"%";
+
+  document.getElementById("analyticsEfficiency").textContent =
+    Number(efficiency).toFixed(2)+"%";
+
+  document.getElementById("analyticsDefects").textContent =
+    Number(defects).toFixed(2)+"%";
+
+  const canvas = document.getElementById("performanceChart");
+  if(!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  const values = [
+    Number(oee),
+    Number(efficiency),
+    Number(defects)
+  ];
+
+  const labels = ["OEE","Efficiency","Defects"];
+  const max = Math.max(100,...values);
+  const width = canvas.width;
+  const height = canvas.height;
+
+  ctx.clearRect(0,0,width,height);
+  ctx.font = "16px Arial";
+  ctx.fillStyle = "#9aafa6";
+
+  values.forEach((value,i)=>{
+    const barWidth = 90;
+    const x = 70 + i*180;
+    const barHeight = (value/max)*180;
+    const y = 220-barHeight;
+
+    ctx.fillStyle = "#b5f36b";
+    ctx.fillRect(x,y,barWidth,barHeight);
+
+    ctx.fillStyle = "#f2f7f3";
+    ctx.fillText(value.toFixed(1)+"%",x,y-10);
+
+    ctx.fillStyle = "#9aafa6";
+    ctx.fillText(labels[i],x,245);
+  });
+}
+
+updateAnalytics();
    renderNotes();
 }
 
