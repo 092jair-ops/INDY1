@@ -294,6 +294,50 @@ footer{
 </div>
 
 </div>
+<div class="eyebrow">PRODUCTION ENGINEERING</div>
+<h2>Production Planning Tools</h2>
+
+<div class="tool-grid">
+
+<div class="tool-card">
+<span class="tag">FORECASTING</span>
+<h3>Moving Average</h3>
+<p>Calculate the average demand over multiple periods.</p>
+<label>Period 1 Demand</label>
+<input id="ma1" type="number">
+<label>Period 2 Demand</label>
+<input id="ma2" type="number">
+<label>Period 3 Demand</label>
+<input id="ma3" type="number">
+<button class="action" onclick="runMovingAverage()">Calculate Forecast</button>
+<div class="result" id="maResult">Your result will appear here.</div>
+</div>
+
+<div class="tool-card">
+<span class="tag">COST ANALYSIS</span>
+<h3>Break-even Analysis</h3>
+<label>Fixed Costs</label>
+<input id="fixedCost" type="number">
+<label>Selling Price per Unit</label>
+<input id="sellingPrice" type="number">
+<label>Variable Cost per Unit</label>
+<input id="variableCost" type="number">
+<button class="action" onclick="runBreakEven()">Calculate Break-even</button>
+<div class="result" id="beResult">Your result will appear here.</div>
+</div>
+
+<div class="tool-card">
+<span class="tag">PRODUCTION</span>
+<h3>Production Efficiency</h3>
+<label>Actual Output</label>
+<input id="actualProduction" type="number">
+<label>Standard Output</label>
+<input id="standardProduction" type="number">
+<button class="action" onclick="runEfficiency()">Calculate Efficiency</button>
+<div class="result" id="efficiencyResult">Your result will appear here.</div>
+</div>
+
+</div>
 <!-- LEARNING -->
 <section id="learning">
   <div class="eyebrow">KNOWLEDGE CENTER</div>
@@ -517,6 +561,50 @@ function runPareto(){
   showResult("paretoResult",result.map(item=>
     item.name+": "+item.value+" ("+item.percentage.toFixed(1)+"%) — Cumulative: "+item.cumulative.toFixed(1)+"%"
   ).join(" | "));
+}
+// MOVING AVERAGE
+function runMovingAverage(){
+  const values=[
+    getNumber("ma1"),
+    getNumber("ma2"),
+    getNumber("ma3")
+  ];
+
+  if(!values.every(v=>Number.isFinite(v)&&v>=0)){
+    return showResult("maResult","Enter valid demand values.");
+  }
+
+  const result=values.reduce((a,b)=>a+b,0)/3;
+  showResult("maResult","Forecast = "+result.toFixed(2)+" units");
+}
+
+// BREAK-EVEN ANALYSIS
+function runBreakEven(){
+  const fixed=getNumber("fixedCost");
+  const price=getNumber("sellingPrice");
+  const variable=getNumber("variableCost");
+
+  if(!Number.isFinite(fixed)||fixed<0||
+     !validPositive(price)||!Number.isFinite(variable)||
+     variable<0||price<=variable){
+    return showResult("beResult","Selling price must exceed variable cost.");
+  }
+
+  const result=fixed/(price-variable);
+  showResult("beResult","Break-even Point = "+result.toFixed(2)+" units");
+}
+
+// PRODUCTION EFFICIENCY
+function runEfficiency(){
+  const actual=getNumber("actualProduction");
+  const standard=getNumber("standardProduction");
+
+  if(!Number.isFinite(actual)||actual<0||!validPositive(standard)){
+    return showResult("efficiencyResult","Enter valid production values.");
+  }
+
+  const result=(actual/standard)*100;
+  showResult("efficiencyResult","Production Efficiency = "+result.toFixed(2)+"%");
 }
    renderNotes();
 }
