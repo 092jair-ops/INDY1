@@ -243,7 +243,57 @@ footer{
 
   </div>
 </section>
+<div class="eyebrow">QUALITY ENGINEERING</div>
+<h2>Advanced Quality Tools</h2>
 
+<div class="tool-grid">
+
+<div class="tool-card">
+<span class="tag">SIX SIGMA</span>
+<h3>DPMO Calculator</h3>
+<label>Number of Defects</label>
+<input id="dpDefects" type="number" placeholder="100">
+<label>Units Inspected</label>
+<input id="dpUnits" type="number" placeholder="1000">
+<label>Opportunities per Unit</label>
+<input id="dpOpp" type="number" placeholder="5">
+<button class="action" onclick="runDPMO()">Calculate DPMO</button>
+<div class="result" id="dpResult">Your result will appear here.</div>
+</div>
+
+<div class="tool-card">
+<span class="tag">PROCESS CAPABILITY</span>
+<h3>Cp & Cpk Calculator</h3>
+<label>Process Mean</label>
+<input id="cpMean" type="number" step="any">
+<label>Standard Deviation</label>
+<input id="cpStd" type="number" step="any">
+<label>Upper Specification Limit (USL)</label>
+<input id="cpUSL" type="number" step="any">
+<label>Lower Specification Limit (LSL)</label>
+<input id="cpLSL" type="number" step="any">
+<button class="action" onclick="runCapability()">Calculate Cp & Cpk</button>
+<div class="result" id="cpResult">Your result will appear here.</div>
+</div>
+
+<div class="tool-card">
+<span class="tag">PROCESS IMPROVEMENT</span>
+<h3>Pareto Analysis</h3>
+<p>Enter causes and their frequencies.</p>
+<label>Cause 1</label>
+<input id="pName1" placeholder="Machine failure">
+<input id="pValue1" type="number" placeholder="Frequency">
+<label>Cause 2</label>
+<input id="pName2" placeholder="Material defects">
+<input id="pValue2" type="number" placeholder="Frequency">
+<label>Cause 3</label>
+<input id="pName3" placeholder="Human error">
+<input id="pValue3" type="number" placeholder="Frequency">
+<button class="action" onclick="runPareto()">Analyze Causes</button>
+<div class="result" id="paretoResult">Your analysis will appear here.</div>
+</div>
+
+</div>
 <!-- LEARNING -->
 <section id="learning">
   <div class="eyebrow">KNOWLEDGE CENTER</div>
@@ -419,7 +469,56 @@ function saveNote(){
   localStorage.setItem("indyNotes",JSON.stringify(notes));
   document.getElementById("noteTitle").value="";
   document.getElementById("noteContent").value="";
-  renderNotes();
+ function runDPMO(){
+  const d=Number(document.getElementById("dpDefects").value);
+  const u=Number(document.getElementById("dpUnits").value);
+  const o=Number(document.getElementById("dpOpp").value);
+
+  if(!Number.isInteger(d)||!Number.isInteger(u)||!Number.isInteger(o)||d<0||u<=0||o<=0||d>u*o){
+    return showResult("dpResult","Please enter valid values.");
+  }
+
+  const result=calculateDPMO(d,u,o);
+  showResult("dpResult","DPMO = "+result.toFixed(2));
+}
+
+function runCapability(){
+  const mean=Number(document.getElementById("cpMean").value);
+  const std=Number(document.getElementById("cpStd").value);
+  const usl=Number(document.getElementById("cpUSL").value);
+  const lsl=Number(document.getElementById("cpLSL").value);
+
+  if(!validPositive(std)||!Number.isFinite(mean)||!Number.isFinite(usl)||!Number.isFinite(lsl)||usl<=lsl){
+    return showResult("cpResult","Please enter valid values.");
+  }
+
+  const result=calculateCapability(mean,std,usl,lsl);
+  showResult("cpResult","Cp = "+result.cp.toFixed(3)+" | Cpk = "+result.cpk.toFixed(3));
+}
+
+function runPareto(){
+  const values=[];
+
+  for(let i=1;i<=3;i++){
+    const name=document.getElementById("pName"+i).value.trim();
+    const value=Number(document.getElementById("pValue"+i).value);
+
+    if(name && Number.isFinite(value) && value>=0){
+      values.push({name,value});
+    }
+  }
+
+  if(values.length===0){
+    return showResult("paretoResult","Enter at least one cause and frequency.");
+  }
+
+  const result=calculatePareto(values);
+
+  showResult("paretoResult",result.map(item=>
+    item.name+": "+item.value+" ("+item.percentage.toFixed(1)+"%) — Cumulative: "+item.cumulative.toFixed(1)+"%"
+  ).join(" | "));
+}
+   renderNotes();
 }
 
 function deleteNote(index){
@@ -452,7 +551,44 @@ function renderNotes(){
     container.appendChild(card);
   });
 }
+// DPMO CALCULATOR
+function calculateDPMO(defects, units, opportunities) {
+  if (defects < 0 || units <= 0 || opportunities <= 0 ||
+      defects > units * opportunities) return null;
+  return (defects / (units * opportunities)) * 1000000;
+}
 
+// PROCESS CAPABILITY
+function calculateCapability(mean, std, usl, lsl) {
+  if (std <= 0 || usl <= lsl) return null;
+
+  const cp = (usl - lsl) / (6 * std);
+  const cpu = (usl - mean) / (3 * std);
+  const cpl = (mean - lsl) / (3 * std);
+  const cpk = Math.min(cpu, cpl);
+
+  return { cp, cpk };
+}
+
+// PARETO ANALYSIS
+function calculatePareto(values) {
+  const sorted = [...values].sort((a, b) => b.value - a.value);
+  const total = sorted.reduce((sum, item) => sum + item.value, 0);
+
+  if (total <= 0 || sorted.some(item => item.value < 0)) return [];
+
+  let cumulative = 0;
+
+  return sorted.map(item => {
+    cumulative += item.value;
+    return {
+      name: item.name,
+      value: item.value,
+      percentage: (item.value / total) * 100,
+      cumulative: (cumulative / total) * 100
+    };
+  });
+}
 renderNotes();
 </script>
 </body>
