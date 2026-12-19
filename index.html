@@ -1,124 +1,458 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101712">
+<meta name="theme-color" content="#071b17">
 <title>INDY | Industrial Engineering Companion</title>
+
 <style>
-:root{--bg:#0b100d;--panel:#121b15;--panel2:#17231b;--line:#26372b;--green:#7ed957;--green2:#247a4d;--text:#f2f7f1;--muted:#9aab9d;--danger:#ff7777}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#0e1511;border-right:1px solid var(--line);padding:24px 16px;position:fixed;inset:0 auto 0 0;z-index:5}.brand{display:flex;align-items:center;gap:10px;padding:2px 10px 28px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--green),var(--green2));display:grid;place-items:center;color:#071009;font-weight:900;font-size:20px}.brand strong{font-size:21px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.5px}.navlabel{font-size:10px;color:#718276;letter-spacing:1.6px;padding:12px 12px 7px}.nav button{width:100%;display:flex;align-items:center;gap:12px;background:transparent;color:#b9c7bc;border:0;padding:11px 12px;border-radius:10px;text-align:left;margin:3px 0}.nav button:hover,.nav button.active{background:#1b2a20;color:var(--green)}.nav .ico{width:20px;text-align:center}.sidefoot{position:absolute;bottom:20px;left:22px;right:22px;color:#718276;font-size:11px}.main{margin-left:245px;width:calc(100% - 245px);padding:26px clamp(18px,4vw,54px) 60px;max-width:1600px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:28px}.eyebrow{color:var(--green);font-size:11px;letter-spacing:1.8px;font-weight:700}.top h1{font-size:26px;margin:3px 0}.top p{color:var(--muted);margin:0}.topright{display:flex;gap:9px;align-items:center}.pill{border:1px solid var(--line);border-radius:30px;padding:8px 12px;color:var(--muted);font-size:12px}.btn{border:0;border-radius:10px;background:var(--green);color:#071009;padding:10px 15px;font-weight:800}.btn.secondary{background:#1c2a20;color:var(--text);border:1px solid var(--line)}.btn:hover{filter:brightness(1.08)}.hero{background:radial-gradient(circle at 85% 10%,#284a2e 0,transparent 36%),linear-gradient(120deg,#17251a,#101812);border:1px solid #2b4430;border-radius:20px;padding:clamp(22px,4vw,40px);margin-bottom:22px;position:relative;overflow:hidden}.hero h2{font-size:clamp(28px,4vw,43px);line-height:1.1;margin:10px 0;max-width:650px}.hero p{color:#b4c5b6;max-width:600px}.hero .btn{margin-top:10px}.heroMark{position:absolute;right:6%;top:12%;font-size:clamp(75px,14vw,160px);font-weight:900;color:#7ed95712;letter-spacing:-12px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}.stat{grid-column:span 3}.stat .num{font-size:28px;font-weight:800;color:var(--green);margin:8px 0 0}.muted{color:var(--muted)}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:27px 0 13px}.sectionhead h2{font-size:18px;margin:0}.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:12px}.module{grid-column:span 4;cursor:pointer;transition:.15s}.module:hover{transform:translateY(-3px);border-color:#568a55}.module .symbol{font-size:24px}.module h3{margin:9px 0 4px;font-size:16px}.module p{margin:0;color:var(--muted);font-size:12px}.wide{grid-column:span 8}.half{grid-column:span 6}.third{grid-column:span 4}.full{grid-column:1/-1}.page{display:none}.page.active{display:block}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:12px;color:#b8c8ba}.field input,.field textarea,.field select{background:#0c130e;border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--text);width:100%;outline:none}.field input:focus,.field textarea:focus{border-color:var(--green)}.field textarea{min-height:130px;resize:vertical}.result{background:#0d1710;border:1px solid #31533a;border-radius:12px;padding:15px;margin-top:14px}.result strong{color:var(--green);font-size:23px;display:block}.toolgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.toolcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.toolcard h3{margin:4px 0}.toolcard p{color:var(--muted);font-size:12px}.listitem{padding:13px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.tag{display:inline-block;background:#203527;color:var(--green);border-radius:20px;padding:3px 8px;font-size:10px}.empty{color:var(--muted);padding:18px 0}.search{max-width:260px}.footer{color:#68796d;font-size:11px;margin-top:35px;text-align:center}.mobilebar{display:none}
-@media(max-width:850px){.sidebar{width:74px;padding:18px 9px}.brand{padding:0 8px 24px}.brand div:last-child,.navlabel,.nav button span:last-child,.sidefoot{display:none}.nav button{justify-content:center;padding:12px 5px}.main{margin-left:74px;width:calc(100% - 74px);padding:20px 15px 45px}.stat{grid-column:span 6}.module{grid-column:span 6}.wide,.half,.third{grid-column:span 12}.toolgrid{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.top{align-items:flex-start}.top h1{font-size:22px}.topright .pill{display:none}.heroMark{right:0;top:5%}.stat{grid-column:span 6;padding:13px}.stat .num{font-size:23px}.module{grid-column:span 12}.toolgrid{grid-template-columns:1fr}.sectionhead{align-items:start;flex-direction:column}.search{max-width:none;width:100%}}
+:root {
+  --bg:#071b17;
+  --panel:#102923;
+  --panel2:#15352d;
+  --green:#b5f36b;
+  --text:#f2f7f3;
+  --muted:#9aafa6;
+  --border:#25483d;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
+header{
+  padding:22px 6%;display:flex;justify-content:space-between;
+  align-items:center;border-bottom:1px solid var(--border);
+  position:sticky;top:0;background:#071b17ee;z-index:10;
+  backdrop-filter:blur(12px);
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--green)}
+.tagline{font-size:11px;color:var(--muted);margin-top:5px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button,.btn{
+  background:var(--panel2);border:1px solid var(--border);
+  color:var(--text);padding:10px 14px;border-radius:9px;
+  cursor:pointer;font-weight:600;
+}
+nav button:hover,.btn:hover{border-color:var(--green);color:var(--green)}
+main{max-width:1200px;margin:auto;padding:35px 6% 70px}
+section{display:none}
+section.active{display:block}
+.hero{
+  padding:38px;border-radius:20px;
+  background:linear-gradient(130deg,#173e31,#102923 65%,#1c3a2c);
+  border:1px solid var(--border);margin-bottom:28px;
+}
+.eyebrow{color:var(--green);font-size:12px;letter-spacing:2px;font-weight:bold}
+h1{font-size:clamp(30px,5vw,48px);margin:15px 0}
+h2{font-size:25px;margin:0 0 18px}
+h3{margin-top:0}
+p{color:var(--muted);line-height:1.65}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;margin:20px 0 30px;
+}
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:15px;padding:21px;
+}
+.card .number{font-size:29px;font-weight:bold;color:var(--green)}
+.card small{color:var(--muted)}
+.tool{margin-bottom:18px}
+label{display:block;color:var(--muted);font-size:13px;margin:13px 0 7px}
+input,textarea,select{
+  width:100%;padding:12px;background:#081f19;
+  border:1px solid var(--border);border-radius:9px;
+  color:var(--text);font-size:15px;
+}
+textarea{min-height:110px;resize:vertical}
+.action{
+  background:var(--green);color:#102018;border:0;
+  border-radius:9px;padding:12px 18px;font-weight:bold;
+  cursor:pointer;margin-top:14px;
+}
+.result{
+  margin-top:15px;padding:14px;background:#1a3c2d;
+  border:1px solid #416b42;border-radius:10px;
+  color:var(--green);font-weight:bold;min-height:45px;
+}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.tool-card{background:var(--panel);padding:22px;border-radius:15px;border:1px solid var(--border)}
+.tool-card h3{color:var(--green)}
+.tag{
+  display:inline-block;padding:5px 9px;border-radius:20px;
+  background:#1c4032;color:var(--green);font-size:11px;margin-bottom:12px;
+}
+footer{
+  text-align:center;border-top:1px solid var(--border);
+  padding:25px;color:var(--muted);font-size:12px;
+}
+.hidden{display:none}
+@media(max-width:650px){
+  header{align-items:flex-start;gap:15px;flex-direction:column}
+  nav{width:100%}
+  nav button{flex:1}
+  main{padding:25px 5% 50px}
+  .hero{padding:25px}
+}
 </style>
 </head>
+
 <body>
-<div class="app">
-<aside class="sidebar">
-  <div class="brand"><div class="logo">I</div><div><strong>INDY</strong><small>INDUSTRIAL ENGINEERING</small></div></div>
-  <div class="navlabel">WORKSPACE</div>
-  <nav class="nav">
-    <button class="active" data-page="home"><span class="ico">⌂</span><span>Overview</span></button>
-    <button data-page="tools"><span class="ico">▦</span><span>Engineering Tools</span></button>
-    <button data-page="learning"><span class="ico">▤</span><span>Learning Hub</span></button>
-    <button data-page="notes"><span class="ico">✎</span><span>My Notes</span></button>
-    <button data-page="about"><span class="ico">ⓘ</span><span>About INDY</span></button>
+<header>
+  <div>
+    <div class="logo">IND<span>Y</span></div>
+    <div class="tagline">INDUSTRIAL ENGINEERING COMPANION</div>
+  </div>
+  <nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('tools')">Tools</button>
+    <button onclick="showPage('learning')">Learning</button>
+    <button onclick="showPage('notes')">My Notes</button>
+    <button onclick="showPage('about')">About</button>
   </nav>
-  <div class="navlabel">YOUR COMPANION</div>
-  <div class="sidefoot">Analyze. Improve. Optimize.<br>© 2026 INDY</div>
-</aside>
-<main class="main">
-<header class="top">
-  <div><div class="eyebrow">INDUSTRIAL ENGINEERING COMPANION</div><h1 id="pageTitle">Overview</h1><p id="pageSubtitle">Your workspace for smarter engineering decisions.</p></div>
-  <div class="topright"><span class="pill">● Personal workspace</span><button class="btn secondary" id="langBtn">EN</button></div>
 </header>
 
-<section class="page active" id="home">
+<main>
+
+<!-- HOME -->
+<section id="home" class="active">
   <div class="hero">
-    <div class="eyebrow">WELCOME TO INDY</div>
-    <h2>Turn engineering data into better decisions.</h2>
-    <p>A practical workspace for industrial engineering calculations, learning, and continuous improvement.</p>
-    <button class="btn" onclick="showPage('tools')">Explore tools →</button>
-    <div class="heroMark">INDY</div>
+    <div class="eyebrow">ANALYZE. IMPROVE. OPTIMIZE.</div>
+    <h1>Engineering smarter.<br>Improving everything.</h1>
+    <p>Your industrial engineering workspace. Calculate, analyze, and improve processes with practical engineering tools.</p>
+    <button class="action" onclick="showPage('tools')">Explore Engineering Tools →</button>
   </div>
-  <div class="grid">
-    <div class="card stat"><div class="muted">Engineering calculators</div><div class="num">03</div><small class="muted">Ready to use</small></div>
-    <div class="card stat"><div class="muted">Learning topics</div><div class="num">06</div><small class="muted">Core IE areas</small></div>
-    <div class="card stat"><div class="muted">Your saved notes</div><div class="num" id="noteCount">0</div><small class="muted">Stored on this device</small></div>
-    <div class="card stat"><div class="muted">Platform status</div><div class="num" style="font-size:20px">Active</div><small class="muted">Starter workspace</small></div>
-  </div>
-  <div class="sectionhead"><div><h2>Explore the platform</h2><p>Tools and knowledge for your engineering workflow.</p></div></div>
-  <div class="grid">
-    <div class="card module" onclick="showPage('tools')"><div class="symbol">📊</div><h3>Quality & Data Tools</h3><p>Calculate process performance and understand key metrics.</p></div>
-    <div class="card module" onclick="showPage('tools')"><div class="symbol">🏭</div><h3>Production Systems</h3><p>Explore OEE, takt time, productivity and operations.</p></div>
-    <div class="card module" onclick="showPage('learning')"><div class="symbol">🎓</div><h3>Learning Hub</h3><p>Review essential industrial engineering concepts.</p></div>
-  </div>
-  <div class="sectionhead"><div><h2>Engineering workflow</h2><p>A structured path from a problem to verified improvement.</p></div></div>
-  <div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--green);font-weight:700"><span>Collect Data</span> → <span>Understand</span> → <span>Analyze</span> → <span>Root Causes</span> → <span>Solutions</span> → <span>Measure</span> → <span>Verify</span></div></div>
-</section>
 
-<section class="page" id="tools">
-  <div class="sectionhead"><div><h2>Engineering calculators</h2><p>Enter your values to calculate common industrial engineering metrics.</p></div><input class="field search" id="toolSearch" placeholder="Search tools..." oninput="filterTools()"></div>
-  <div class="toolgrid" id="toolCards">
-    <div class="toolcard" data-name="oee equipment effectiveness"><div class="symbol">⚙️</div><h3>OEE Calculator</h3><p>Overall Equipment Effectiveness = Availability × Performance × Quality.</p><div class="field"><label>Availability (%)</label><input id="avail" type="number" min="0" max="100" value="90"></div><div class="field"><label>Performance (%)</label><input id="perf" type="number" min="0" max="100" value="95"></div><div class="field"><label>Quality (%)</label><input id="quality" type="number" min="0" max="100" value="98"></div><button class="btn" onclick="calcOEE()">Calculate OEE</button><div class="result" id="oeeResult">Your OEE result will appear here.</div></div>
-    <div class="toolcard" data-name="takt time demand production"><div class="symbol">⏱️</div><h3>Takt Time</h3><p>Available production time divided by customer demand.</p><div class="field"><label>Available time (minutes)</label><input id="available" type="number" min="0" value="420"></div><div class="field"><label>Customer demand (units)</label><input id="demand" type="number" min="0" value="210"></div><button class="btn" onclick="calcTakt()">Calculate Takt Time</button><div class="result" id="taktResult">Your takt time will appear here.</div></div>
-    <div class="toolcard" data-name="eoq economic order quantity inventory"><div class="symbol">📦</div><h3>EOQ Calculator</h3><p>Economic Order Quantity using annual demand, ordering cost and holding cost.</p><div class="field"><label>Annual demand (units)</label><input id="annual" type="number" min="0" value="12000"></div><div class="field"><label>Ordering cost (per order)</label><input id="orderCost" type="number" min="0" value="50"></div><div class="field"><label>Annual holding cost (per unit)</label><input id="holdCost" type="number" min="0" value="2"></div><button class="btn" onclick="calcEOQ()">Calculate EOQ</button><div class="result" id="eoqResult">Your EOQ result will appear here.</div></div>
-  </div>
-  <div class="sectionhead"><div><h2>More tools coming into your workspace</h2><p>These topics are listed as a roadmap, not yet implemented calculators.</p></div></div>
+  <h2>Your Engineering Workspace</h2>
   <div class="grid">
-    <div class="card third"><span class="tag">ROADMAP</span><h3>Process Mapping</h3><p class="muted">Visualize process steps and identify waste.</p></div>
-    <div class="card third"><span class="tag">ROADMAP</span><h3>Inventory Analysis</h3><p class="muted">ABC analysis, safety stock and reorder point.</p></div>
-    <div class="card third"><span class="tag">ROADMAP</span><h3>Quality Analysis</h3><p class="muted">Control charts, Pareto and capability analysis.</p></div>
+    <div class="card">
+      <div class="number">01</div>
+      <h3>Quality Engineering</h3>
+      <small>Quality metrics and process improvement.</small>
+    </div>
+    <div class="card">
+      <div class="number">02</div>
+      <h3>Production Systems</h3>
+      <small>Production planning and performance.</small>
+    </div>
+    <div class="card">
+      <div class="number">03</div>
+      <h3>Operations Research</h3>
+      <small>Decision-making and optimization.</small>
+    </div>
+    <div class="card">
+      <div class="number">04</div>
+      <h3>Lean Manufacturing</h3>
+      <small>Efficiency and waste reduction.</small>
+    </div>
   </div>
-</section>
 
-<section class="page" id="learning">
-  <div class="sectionhead"><div><h2>Learning Hub</h2><p>Short introductions to core industrial engineering disciplines.</p></div></div>
-  <div class="grid">
-    <div class="card half"><span class="tag">QUALITY</span><h3>Quality Engineering</h3><p class="muted">Focuses on reducing variation, preventing defects, and ensuring processes consistently meet requirements. Common methods include SPC, Pareto analysis, root-cause analysis and Six Sigma.</p></div>
-    <div class="card half"><span class="tag">OPERATIONS RESEARCH</span><h3>Operations Research</h3><p class="muted">Uses mathematical models to support better decisions under constraints. Common topics include linear programming, optimization, transportation and decision analysis.</p></div>
-    <div class="card half"><span class="tag">PRODUCTION</span><h3>Production Systems</h3><p class="muted">Studies how resources, people, machines and materials are organized to deliver products efficiently. Includes capacity, scheduling, forecasting and lean systems.</p></div>
-    <div class="card half"><span class="tag">SIMULATION</span><h3>Systems Simulation</h3><p class="muted">Builds a model of a real or proposed system to understand performance, test scenarios and compare alternatives before making changes.</p></div>
-    <div class="card half"><span class="tag">ERGONOMICS</span><h3>Ergonomics & Safety</h3><p class="muted">Designs tasks and workplaces around human capabilities, aiming to improve safety, comfort and system performance.</p></div>
-    <div class="card half"><span class="tag">SUPPLY CHAIN</span><h3>Supply Chain Management</h3><p class="muted">Coordinates sourcing, production, inventory and distribution so products reach customers reliably and efficiently.</p></div>
+  <div class="card">
+    <h3>Welcome to INDY</h3>
+    <p>INDY brings essential industrial engineering concepts and practical calculators together in one workspace. Select a tool to get started.</p>
   </div>
 </section>
 
-<section class="page" id="notes">
-  <div class="sectionhead"><div><h2>My Notes</h2><p>Your notes are saved in this browser on this device.</p></div></div>
-  <div class="grid">
-    <div class="card wide"><div class="field"><label>Note title</label><input id="noteTitle" placeholder="e.g. Six Sigma — DMAIC"></div><div class="field"><label>Note content</label><textarea id="noteBody" placeholder="Write your engineering notes here..."></textarea></div><button class="btn" onclick="saveNote()">Save note</button> <span id="noteMessage" class="muted"></span></div>
-    <div class="card half"><h3>Saved notes</h3><div id="notesList" class="empty">No notes yet. Create your first note.</div></div>
+<!-- TOOLS -->
+<section id="tools">
+  <div class="eyebrow">ENGINEERING TOOLKIT</div>
+  <h1>Engineering Tools</h1>
+  <p>Practical calculators for industrial engineering applications.</p>
+
+  <div class="tool-grid">
+
+    <div class="tool-card">
+      <span class="tag">QUALITY</span>
+      <h3>OEE Calculator</h3>
+      <p>Calculate Overall Equipment Effectiveness.</p>
+      <label>Availability (%)</label>
+      <input id="availability" type="number" placeholder="Example: 90">
+      <label>Performance (%)</label>
+      <input id="performance" type="number" placeholder="Example: 95">
+      <label>Quality (%)</label>
+      <input id="quality" type="number" placeholder="Example: 98">
+      <button class="action" onclick="calculateOEE()">Calculate OEE</button>
+      <div class="result" id="oeeResult">Your result will appear here.</div>
+    </div>
+
+    <div class="tool-card">
+      <span class="tag">PRODUCTION</span>
+      <h3>Takt Time Calculator</h3>
+      <p>Calculate the production pace required to meet customer demand.</p>
+      <label>Available Production Time (minutes)</label>
+      <input id="availableTime" type="number" placeholder="Example: 480">
+      <label>Customer Demand (units)</label>
+      <input id="customerDemand" type="number" placeholder="Example: 240">
+      <button class="action" onclick="calculateTakt()">Calculate Takt Time</button>
+      <div class="result" id="taktResult">Your result will appear here.</div>
+    </div>
+
+    <div class="tool-card">
+      <span class="tag">INVENTORY</span>
+      <h3>EOQ Calculator</h3>
+      <p>Calculate the Economic Order Quantity.</p>
+      <label>Annual Demand (D)</label>
+      <input id="demand" type="number" placeholder="Example: 10000">
+      <label>Ordering Cost (S)</label>
+      <input id="orderingCost" type="number" placeholder="Example: 50">
+      <label>Annual Holding Cost per Unit (H)</label>
+      <input id="holdingCost" type="number" placeholder="Example: 2">
+      <button class="action" onclick="calculateEOQ()">Calculate EOQ</button>
+      <div class="result" id="eoqResult">Your result will appear here.</div>
+    </div>
+
+    <div class="tool-card">
+      <span class="tag">PRODUCTIVITY</span>
+      <h3>Productivity Calculator</h3>
+      <p>Measure output relative to input.</p>
+      <label>Total Output (units)</label>
+      <input id="output" type="number" placeholder="Example: 500">
+      <label>Total Input (hours)</label>
+      <input id="inputHours" type="number" placeholder="Example: 40">
+      <button class="action" onclick="calculateProductivity()">Calculate Productivity</button>
+      <div class="result" id="productivityResult">Your result will appear here.</div>
+    </div>
+
+    <div class="tool-card">
+      <span class="tag">QUALITY</span>
+      <h3>Defect Rate Calculator</h3>
+      <p>Calculate the percentage of defective units.</p>
+      <label>Defective Units</label>
+      <input id="defects" type="number" placeholder="Example: 15">
+      <label>Total Units Inspected</label>
+      <input id="totalUnits" type="number" placeholder="Example: 1000">
+      <button class="action" onclick="calculateDefects()">Calculate Defect Rate</button>
+      <div class="result" id="defectResult">Your result will appear here.</div>
+    </div>
+
+    <div class="tool-card">
+      <span class="tag">CAPACITY</span>
+      <h3>Capacity Utilization</h3>
+      <p>Measure how effectively available capacity is being used.</p>
+      <label>Actual Output</label>
+      <input id="actualOutput" type="number" placeholder="Example: 800">
+      <label>Design Capacity</label>
+      <input id="designCapacity" type="number" placeholder="Example: 1000">
+      <button class="action" onclick="calculateCapacity()">Calculate Utilization</button>
+      <div class="result" id="capacityResult">Your result will appear here.</div>
+    </div>
+
   </div>
 </section>
 
-<section class="page" id="about">
-  <div class="hero"><div class="eyebrow">OUR PURPOSE</div><h2>Engineering clarity. Practical improvement.</h2><p>INDY — Industrial Engineering Companion — is designed to bring essential industrial engineering knowledge and practical tools into one organized workspace.</p></div>
+<!-- LEARNING -->
+<section id="learning">
+  <div class="eyebrow">KNOWLEDGE CENTER</div>
+  <h1>Learning Hub</h1>
+  <p>Explore essential industrial engineering subjects.</p>
   <div class="grid">
-    <div class="card half"><h3>Our mission</h3><p class="muted">Help students and professionals understand systems, analyze performance, identify opportunities and make evidence-based improvements.</p></div>
-    <div class="card half"><h3>Our approach</h3><p class="muted">Collect data, understand the process, analyze performance, identify root causes, implement solutions and verify results.</p></div>
-    <div class="card full"><h3>Important project status</h3><p class="muted">This is the first static frontend version. It has working browser-based calculators and local notes. It does not yet include user accounts, cloud database, secure authentication, AI assistant, file uploads, or PDF/Excel report generation. Those require additional implementation and backend services.</p></div>
+    <div class="card">
+      <span class="tag">QUALITY</span>
+      <h3>Six Sigma</h3>
+      <p>A data-driven approach to reducing process variation and improving quality.</p>
+    </div>
+    <div class="card">
+      <span class="tag">LEAN</span>
+      <h3>5S Methodology</h3>
+      <p>Sort, Set in Order, Shine, Standardize, and Sustain.</p>
+    </div>
+    <div class="card">
+      <span class="tag">PRODUCTION</span>
+      <h3>Forecasting</h3>
+      <p>Using historical data and methods to estimate future demand.</p>
+    </div>
+    <div class="card">
+      <span class="tag">OPERATIONS RESEARCH</span>
+      <h3>Linear Programming</h3>
+      <p>Optimizing objectives under a set of mathematical constraints.</p>
+    </div>
+    <div class="card">
+      <span class="tag">QUALITY</span>
+      <h3>SPC</h3>
+      <p>Statistical Process Control helps monitor process stability and variation.</p>
+    </div>
+    <div class="card">
+      <span class="tag">LEAN</span>
+      <h3>Kaizen</h3>
+      <p>A continuous improvement philosophy focused on small, ongoing changes.</p>
+    </div>
   </div>
 </section>
-<div class="footer">INDY · Analyze. Improve. Optimize. · © 2026</div>
+
+<!-- NOTES -->
+<section id="notes">
+  <div class="eyebrow">PERSONAL WORKSPACE</div>
+  <h1>My Engineering Notes</h1>
+  <p>Save your ideas, calculations, and engineering observations in this browser.</p>
+  <div class="card">
+    <label>Note Title</label>
+    <input id="noteTitle" placeholder="Example: Production Improvement">
+    <label>Note Content</label>
+    <textarea id="noteContent" placeholder="Write your notes here..."></textarea>
+    <button class="action" onclick="saveNote()">Save Note</button>
+  </div>
+  <h2 style="margin-top:30px">Saved Notes</h2>
+  <div id="notesList" class="grid"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="hero">
+    <div class="eyebrow">ABOUT THE PLATFORM</div>
+    <h1>Meet INDY.</h1>
+    <p>INDY is an Industrial Engineering Companion designed to bring engineering knowledge, practical tools, and process improvement concepts into one accessible platform.</p>
+  </div>
+  <div class="card">
+    <h2>Our Mission</h2>
+    <p>Make industrial engineering more practical, accessible, and easier to apply in real-world environments.</p>
+    <h2>Our Vision</h2>
+    <p>Support the next generation of industrial engineers with tools that help them analyze, improve, and optimize systems.</p>
+    <h2>Our Principles</h2>
+    <p>Accuracy · Continuous Improvement · Practical Learning · Innovation</p>
+  </div>
+</section>
+
 </main>
-</div>
+
+<footer>
+  INDY — Industrial Engineering Companion<br>
+  Analyze. Improve. Optimize.
+</footer>
+
 <script>
-const titles={home:["Overview","Your workspace for smarter engineering decisions."],tools:["Engineering Tools","Practical calculators for industrial engineering."],learning:["Learning Hub","Build your industrial engineering knowledge."],notes:["My Notes","Capture and organize your engineering knowledge."],about:["About INDY","The mission behind your engineering companion."]};
-function showPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===name));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));document.getElementById("pageTitle").textContent=titles[name][0];document.getElementById("pageSubtitle").textContent=titles[name][1];window.scrollTo({top:0,behavior:"smooth"});}
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-function val(id){return Number(document.getElementById(id).value)}
-function validPercent(x){return Number.isFinite(x)&&x>=0&&x<=100}
-function calcOEE(){let a=val("avail"),p=val("perf"),q=val("quality"),r=document.getElementById("oeeResult");if(!validPercent(a)||!validPercent(p)||!validPercent(q)){r.textContent="Enter percentages from 0 to 100.";return}let o=a*p*q/10000;r.innerHTML="<strong>"+o.toFixed(2)+"%</strong>Overall Equipment Effectiveness";}
-function calcTakt(){let t=val("available"),d=val("demand"),r=document.getElementById("taktResult");if(t<=0||d<=0||!Number.isFinite(t+d)){r.textContent="Enter positive values for time and demand.";return}r.innerHTML="<strong>"+(t/d).toFixed(2)+" min/unit</strong>Required production pace";}
-function calcEOQ(){let d=val("annual"),s=val("orderCost"),h=val("holdCost"),r=document.getElementById("eoqResult");if(d<=0||s<=0||h<=0||!Number.isFinite(d+s+h)){r.textContent="Enter positive values for all fields.";return}r.innerHTML="<strong>"+Math.sqrt(2*d*s/h).toFixed(2)+" units</strong>Economic order quantity";}
-function filterTools(){let q=document.getElementById("toolSearch").value.toLowerCase();document.querySelectorAll("#toolCards .toolcard").forEach(c=>c.style.display=c.dataset.name.includes(q)?"block":"none")}
-function getNotes(){try{return JSON.parse(localStorage.getItem("indy_notes")||"[]")}catch(e){return []}}
-function renderNotes(){let notes=getNotes(),list=document.getElementById("notesList");document.getElementById("noteCount").textContent=notes.length;if(!notes.length){list.className="empty";list.textContent="No notes yet. Create your first note.";return}list.className="";list.innerHTML=notes.map((n,i)=>`<div class="listitem"><strong>${escapeHTML(n.title)}</strong><p class="muted">${escapeHTML(n.body).replace(/\n/g,"<br>")}</p><button class="btn secondary" onclick="deleteNote(${i})">Delete</button></div>`).join("")}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function saveNote(){let title=document.getElementById("noteTitle").value.trim(),body=document.getElementById("noteBody").value.trim(),msg=document.getElementById("noteMessage");if(!title||!body){msg.textContent="Add a title and note content first.";return}let notes=getNotes();notes.unshift({title,body,date:new Date().toISOString()});try{localStorage.setItem("indy_notes",JSON.stringify(notes));document.getElementById("noteTitle").value="";document.getElementById("noteBody").value="";msg.textContent="Saved on this device.";renderNotes()}catch(e){msg.textContent="Storage is unavailable in this browser."}}
-function deleteNote(i){let notes=getNotes();notes.splice(i,1);localStorage.setItem("indy_notes",JSON.stringify(notes));renderNotes()}
-document.getElementById("langBtn").addEventListener("click",()=>alert("Arabic interface is planned for a future version. This starter version is in English."));
+function showPage(page){
+  document.querySelectorAll("main section").forEach(section=>{
+    section.classList.remove("active");
+  });
+  document.getElementById(page).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function getNumber(id){
+  return Number(document.getElementById(id).value);
+}
+
+function validPositive(...values){
+  return values.every(v=>Number.isFinite(v)&&v>0);
+}
+
+function showResult(id,message){
+  document.getElementById(id).textContent=message;
+}
+
+function calculateOEE(){
+  const a=getNumber("availability");
+  const p=getNumber("performance");
+  const q=getNumber("quality");
+  if(!validPositive(a,p,q)||a>100||p>100||q>100){
+    return showResult("oeeResult","Enter valid percentages between 0 and 100.");
+  }
+  const result=(a/100)*(p/100)*(q/100)*100;
+  showResult("oeeResult","OEE = "+result.toFixed(2)+"%");
+}
+
+function calculateTakt(){
+  const time=getNumber("availableTime");
+  const demand=getNumber("customerDemand");
+  if(!validPositive(time,demand)){
+    return showResult("taktResult","Enter valid positive values.");
+  }
+  showResult("taktResult","Takt Time = "+(time/demand).toFixed(2)+" minutes per unit");
+}
+
+function calculateEOQ(){
+  const d=getNumber("demand");
+  const s=getNumber("orderingCost");
+  const h=getNumber("holdingCost");
+  if(!validPositive(d,s,h)){
+    return showResult("eoqResult","Enter valid positive values.");
+  }
+  const result=Math.sqrt((2*d*s)/h);
+  showResult("eoqResult","EOQ = "+result.toFixed(2)+" units");
+}
+
+function calculateProductivity(){
+  const output=getNumber("output");
+  const hours=getNumber("inputHours");
+  if(!validPositive(output,hours)){
+    return showResult("productivityResult","Enter valid positive values.");
+  }
+  showResult("productivityResult","Productivity = "+(output/hours).toFixed(2)+" units/hour");
+}
+
+function calculateDefects(){
+  const defects=getNumber("defects");
+  const total=getNumber("totalUnits");
+  if(!Number.isFinite(defects)||!validPositive(total)||defects<0||defects>total){
+    return showResult("defectResult","Enter valid values. Defects cannot exceed total units.");
+  }
+  showResult("defectResult","Defect Rate = "+(defects/total*100).toFixed(2)+"%");
+}
+
+function calculateCapacity(){
+  const actual=getNumber("actualOutput");
+  const capacity=getNumber("designCapacity");
+  if(!Number.isFinite(actual)||!validPositive(capacity)||actual<0){
+    return showResult("capacityResult","Enter valid values.");
+  }
+  showResult("capacityResult","Capacity Utilization = "+(actual/capacity*100).toFixed(2)+"%");
+}
+
+function getNotes(){
+  try{return JSON.parse(localStorage.getItem("indyNotes")||"[]");}
+  catch(e){return [];}
+}
+
+function saveNote(){
+  const title=document.getElementById("noteTitle").value.trim();
+  const content=document.getElementById("noteContent").value.trim();
+  if(!title||!content){
+    alert("Please enter a title and note content.");
+    return;
+  }
+  const notes=getNotes();
+  notes.unshift({title,content});
+  localStorage.setItem("indyNotes",JSON.stringify(notes));
+  document.getElementById("noteTitle").value="";
+  document.getElementById("noteContent").value="";
+  renderNotes();
+}
+
+function deleteNote(index){
+  const notes=getNotes();
+  notes.splice(index,1);
+  localStorage.setItem("indyNotes",JSON.stringify(notes));
+  renderNotes();
+}
+
+function renderNotes(){
+  const container=document.getElementById("notesList");
+  const notes=getNotes();
+  container.innerHTML="";
+  if(notes.length===0){
+    container.innerHTML="<p>No saved notes yet.</p>";
+    return;
+  }
+  notes.forEach((note,index)=>{
+    const card=document.createElement("div");
+    card.className="card";
+    const heading=document.createElement("h3");
+    heading.textContent=note.title;
+    const body=document.createElement("p");
+    body.textContent=note.content;
+    const button=document.createElement("button");
+    button.className="btn";
+    button.textContent="Delete";
+    button.onclick=()=>deleteNote(index);
+    card.append(heading,body,button);
+    container.appendChild(card);
+  });
+}
+
 renderNotes();
 </script>
 </body>
