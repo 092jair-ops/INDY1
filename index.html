@@ -112,6 +112,7 @@ footer{
     <button onclick="showPage('tools')">Tools</button>
     <button onclick="showPage('learning')">Learning</button>
     <button onclick="showPage('notes')">My Notes</button>
+    <button onclick="showPage('reports')">Reports</button>
     <button onclick="showPage('about')">About</button>
   </nav>
 </header>
@@ -432,7 +433,58 @@ footer{
   <h2 style="margin-top:30px">Saved Notes</h2>
   <div id="notesList" class="grid"></div>
 </section>
+<!-- REPORTS -->
+<section id="reports">
+  <div class="eyebrow">ENGINEERING ANALYTICS</div>
+  <h1>Engineering Reports</h1>
+  <p>Your engineering performance overview.</p>
 
+  <div class="grid">
+    <div class="card">
+      <div class="number">06</div>
+      <h3>Core Calculators</h3>
+      <small>Production and engineering tools</small>
+    </div>
+    <div class="card">
+      <div class="number">03</div>
+      <h3>Quality Tools</h3>
+      <small>Quality analysis calculators</small>
+    </div>
+    <div class="card">
+      <div class="number">02</div>
+      <h3>Lean Tools</h3>
+      <small>Continuous improvement tools</small>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Engineering Report Generator</h2>
+    <label>Report Title</label>
+    <input id="reportTitle" placeholder="Example: Production Improvement Report">
+
+    <label>Department</label>
+    <select id="reportDepartment">
+      <option>Quality Engineering</option>
+      <option>Production Engineering</option>
+      <option>Lean Manufacturing</option>
+      <option>Operations Research</option>
+    </select>
+
+    <label>Problem Description</label>
+    <textarea id="reportProblem" placeholder="Describe the engineering problem..."></textarea>
+
+    <label>Analysis</label>
+    <textarea id="reportAnalysis" placeholder="Explain your findings..."></textarea>
+
+    <label>Recommended Actions</label>
+    <textarea id="reportActions" placeholder="List improvement recommendations..."></textarea>
+
+    <button class="action" onclick="generateReport()">Generate Report</button>
+    <button class="btn" onclick="printReport()">Print / Save PDF</button>
+
+    <div id="reportOutput" class="result">Your report preview will appear here.</div>
+  </div>
+</section>
 <!-- ABOUT -->
 <section id="about">
   <div class="hero">
@@ -672,6 +724,64 @@ function runWaste(){
 
   const percentage=(waste/total)*100;
   showResult("wasteResult","Waste = "+percentage.toFixed(2)+"% | Value-Added Time = "+(total-waste).toFixed(2)+" min");
+}
+// ENGINEERING REPORT GENERATOR
+function generateReport(){
+  const title=document.getElementById("reportTitle").value.trim();
+  const department=document.getElementById("reportDepartment").value;
+  const problem=document.getElementById("reportProblem").value.trim();
+  const analysis=document.getElementById("reportAnalysis").value.trim();
+  const actions=document.getElementById("reportActions").value.trim();
+
+  if(!title||!problem||!analysis||!actions){
+    return showResult("reportOutput","Please complete all report fields.");
+  }
+
+  const report=[
+    "INDY - ENGINEERING REPORT",
+    "================================",
+    "Title: "+title,
+    "Department: "+department,
+    "Date: "+new Date().toLocaleDateString(),
+    "",
+    "PROBLEM DESCRIPTION",
+    problem,
+    "",
+    "ANALYSIS",
+    analysis,
+    "",
+    "RECOMMENDED ACTIONS",
+    actions,
+    "",
+    "Generated using INDY"
+  ].join("\n");
+
+  document.getElementById("reportOutput").textContent=report;
+  localStorage.setItem("indyCurrentReport",report);
+}
+
+function printReport(){
+  const report=localStorage.getItem("indyCurrentReport");
+
+  if(!report){
+    alert("Generate a report first.");
+    return;
+  }
+
+  const printWindow=window.open("","_blank");
+
+  if(!printWindow){
+    alert("Allow pop-ups to print your report.");
+    return;
+  }
+
+  const content=document.createElement("pre");
+  content.textContent=report;
+  content.style.cssText="white-space:pre-wrap;font-family:Arial;font-size:14px;line-height:1.7;padding:30px;";
+
+  printWindow.document.title="INDY Engineering Report";
+  printWindow.document.body.appendChild(content);
+  printWindow.print();
 }
    renderNotes();
 }
