@@ -338,6 +338,46 @@ footer{
 </div>
 
 </div>
+<div class="eyebrow">LEAN MANUFACTURING</div>
+<h2>Lean Improvement Tools</h2>
+
+<div class="tool-grid">
+
+<div class="tool-card">
+<span class="tag">5S METHODOLOGY</span>
+<h3>5S Audit Calculator</h3>
+<p>Evaluate workplace organization across the five S principles.</p>
+
+<label>Sort (1-5)</label>
+<input id="sSort" type="number" min="1" max="5">
+<label>Set in Order (1-5)</label>
+<input id="sOrder" type="number" min="1" max="5">
+<label>Shine (1-5)</label>
+<input id="sShine" type="number" min="1" max="5">
+<label>Standardize (1-5)</label>
+<input id="sStandard" type="number" min="1" max="5">
+<label>Sustain (1-5)</label>
+<input id="sSustain" type="number" min="1" max="5">
+
+<button class="action" onclick="run5S()">Calculate 5S Score</button>
+<div class="result" id="sResult">Your result will appear here.</div>
+</div>
+
+<div class="tool-card">
+<span class="tag">WASTE ANALYSIS</span>
+<h3>Waste Assessment</h3>
+<p>Calculate the percentage of non-value-added time.</p>
+
+<label>Total Process Time (minutes)</label>
+<input id="totalProcessTime" type="number">
+<label>Waste Time (minutes)</label>
+<input id="wasteTime" type="number">
+
+<button class="action" onclick="runWaste()">Analyze Waste</button>
+<div class="result" id="wasteResult">Your result will appear here.</div>
+</div>
+
+</div>
 <!-- LEARNING -->
 <section id="learning">
   <div class="eyebrow">KNOWLEDGE CENTER</div>
@@ -605,6 +645,33 @@ function runEfficiency(){
 
   const result=(actual/standard)*100;
   showResult("efficiencyResult","Production Efficiency = "+result.toFixed(2)+"%");
+}
+// 5S AUDIT
+function run5S(){
+  const ids=["sSort","sOrder","sShine","sStandard","sSustain"];
+  const values=ids.map(getNumber);
+
+  if(!values.every(v=>Number.isInteger(v)&&v>=1&&v<=5)){
+    return showResult("sResult","Enter a whole number from 1 to 5 for every category.");
+  }
+
+  const total=values.reduce((a,b)=>a+b,0);
+  const percentage=(total/25)*100;
+
+  showResult("sResult","5S Score = "+total+"/25 ("+percentage.toFixed(1)+"%)");
+}
+
+// WASTE ASSESSMENT
+function runWaste(){
+  const total=getNumber("totalProcessTime");
+  const waste=getNumber("wasteTime");
+
+  if(!validPositive(total)||!Number.isFinite(waste)||waste<0||waste>total){
+    return showResult("wasteResult","Enter valid times. Waste cannot exceed total time.");
+  }
+
+  const percentage=(waste/total)*100;
+  showResult("wasteResult","Waste = "+percentage.toFixed(2)+"% | Value-Added Time = "+(total-waste).toFixed(2)+" min");
 }
    renderNotes();
 }
